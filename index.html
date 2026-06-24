@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DimaRush | Recargas de Diamantes</title>
+  <meta name="description" content="Pagina de venta de paquetes de diamantes con contacto directo por WhatsApp.">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #111820;
+      --panel-2: #16212b;
+      --text: #f5f8fb;
+      --muted: #9fb0bf;
+      --cyan: #21d4fd;
+      --gold: #f7c948;
+      --green: #23c55e;
+      --red: #ff4d35;
+      --line: rgba(255, 255, 255, 0.12);
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(33, 212, 253, 0.18), transparent 30%),
+        linear-gradient(135deg, #0b0f14 0%, #101820 50%, #160f12 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px clamp(16px, 4vw, 54px);
+      background: rgba(11, 15, 20, 0.82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(33, 212, 253, 0.45);
+      background: linear-gradient(145deg, rgba(33, 212, 253, 0.2), rgba(247, 201, 72, 0.12));
+      border-radius: 8px;
+      box-shadow: 0 0 24px rgba(33, 212, 253, 0.16);
+      flex: 0 0 auto;
+    }
+
+    .logo svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.08rem;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 3px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      color: #061012;
+      background: linear-gradient(135deg, var(--cyan), #78f2ff);
+      box-shadow: 0 12px 28px rgba(33, 212, 253, 0.24);
+    }
+
+    .btn.green {
+      color: white;
+      background: #128c47;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn.ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--line);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+      gap: clamp(24px, 5vw, 64px);
+      align-items: center;
+      padding: clamp(42px, 8vw, 86px) clamp(16px, 4vw, 54px) 34px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 740px;
+      font-size: clamp(2.2rem, 7vw, 5.1rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 610px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 1.65;
+      margin: 20px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-art {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgba(33, 212, 253, 0.14), rgba(255, 77, 53, 0.08)),
+        #111820;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+    }
+
+    .diamond {
+      width: min(62%, 300px);
+      aspect-ratio: 1;
+      position: relative;
+      filter: drop-shadow(0 30px 58px rgba(33, 212, 253, 0.22));
+    }
+
+    .diamond svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .bolt {
+      position: absolute;
+      right: 9%;
+      bottom: 14%;
+      width: 34%;
+      rotate: 9deg;
+      filter: drop-shadow(0 8px 18px rgba(247, 201, 72, 0.35));
+    }
+
+    .section {
+      padding: 38px clamp(16px, 4vw, 54px) 64px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 4vw, 2.2rem);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+      text-align: right;
+      max-width: 460px;
+      line-height: 1.45;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .package {
+      display: flex;
+      flex-direction: column;
+      min-height: 244px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .tag {
+      width: max-content;
+      max-width: 100%;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #071216;
+      background: var(--gold);
+      font-size: 0.73rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .package h3 {
+      margin: 18px 0 8px;
+      font-size: 1.4rem;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 950;
+      margin: 0 0 8px;
+    }
+
+    .package p {
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .package .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .trust div {
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .trust strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .trust span {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px clamp(16px, 4vw, 54px);
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.2);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 280px;
+      }
+
+      .packages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-actions,
+      .nav-actions .btn {
+        width: 100%;
+      }
+
+      .hero {
+        padding-top: 32px;
+      }
+
+      .hero-actions,
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-head p {
+        text-align: left;
+      }
+
+      .packages,
+      .trust {
+        grid-template-columns: 1fr;
+      }
+
+      .package {
+        min-height: 222px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="DimaRush inicio">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M12 24 24 10h16l12 14-20 30L12 24Z" fill="#21d4fd"/>
+          <path d="M24 10 32 54 40 10M12 24h40M21 24l11 30 11-30" stroke="#f5f8fb" stroke-width="3" stroke-linejoin="round"/>
+          <path d="m39 31-9 14h9l-5 11 15-18h-9l5-7h-6Z" fill="#f7c948"/>
+        </svg>
+      </span>
+      <span>
+        <strong>DimaRush</strong>
+        <span>Recargas rapidas de diamantes</span>
+      </span>
+    </a>
+    <nav class="nav-actions" aria-label="Acciones principales">
+      <a class="btn ghost" href="#paquetes">Ver paquetes</a>
+      <a class="btn green" id="top-whatsapp" href="#">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <h1>Diamantes listos para tu siguiente partida.</h1>
+        <p>Elige un paquete disponible y el boton de compra abrira un mensaje directo con la empresa por WhatsApp, incluyendo el paquete seleccionado para atenderte mas rapido.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#paquetes">Comprar diamantes</a>
+          <a class="btn ghost" id="call-company" href="#">Llamar empresa</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Logo de diamante DimaRush">
+        <div class="diamond">
+          <svg viewBox="0 0 260 260" fill="none" aria-hidden="true">
+            <path d="M35 90 86 34h88l51 56-95 137L35 90Z" fill="#21d4fd"/>
+            <path d="M86 34 130 227 174 34M35 90h190M73 90l57 137 57-137" stroke="#f5f8fb" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M56 91 86 34h88l30 57H56Z" fill="rgba(255,255,255,0.26)"/>
+          </svg>
+          <svg class="bolt" viewBox="0 0 90 120" fill="none" aria-hidden="true">
+            <path d="M53 0 8 68h33l-14 52 55-73H49L53 0Z" fill="#f7c948"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paquetes">
+      <div class="section-head">
+        <h2>Paquetes disponibles</h2>
+        <p>Precios de venta al cliente segun el catalogo actual.</p>
+      </div>
+
+      <div class="packages">
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>583 Diamantes</h3>
+          <p class="price">$85</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="583 Diamantes" data-price="$85">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>627 Diamantes</h3>
+          <p class="price">$99</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="627 Diamantes" data-price="$99">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>645 Diamantes</h3>
+          <p class="price">$99</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="645 Diamantes" data-price="$99">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>956 Diamantes</h3>
+          <p class="price">$160</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="956 Diamantes" data-price="$160">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>1060 Diamantes</h3>
+          <p class="price">$149</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="1060 Diamantes" data-price="$149">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>1080 Diamantes</h3>
+          <p class="price">$149</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="1080 Diamantes" data-price="$149">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>1166 Diamantes</h3>
+          <p class="price">$150</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="1166 Diamantes" data-price="$150">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>1188 Diamantes</h3>
+          <p class="price">$150</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="1188 Diamantes" data-price="$150">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>1637 Diamantes</h3>
+          <p class="price">$225</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="1637 Diamantes" data-price="$225">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>2180 Diamantes</h3>
+          <p class="price">$285</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="2180 Diamantes" data-price="$285">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>2200 Diamantes</h3>
+          <p class="price">$285</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="2200 Diamantes" data-price="$285">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>2398 Diamantes</h3>
+          <p class="price">$285</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="2398 Diamantes" data-price="$285">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>2420 Diamantes</h3>
+          <p class="price">$299</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="2420 Diamantes" data-price="$299">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>3361 Diamantes</h3>
+          <p class="price">$420</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="3361 Diamantes" data-price="$420">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>4450 Diamantes</h3>
+          <p class="price">$560</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="4450 Diamantes" data-price="$560">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>5600 Diamantes</h3>
+          <p class="price">$640</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="5600 Diamantes" data-price="$640">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>6160 Diamantes</h3>
+          <p class="price">$650</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="6160 Diamantes" data-price="$650">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Disponible</span>
+          <h3>6900 Diamantes</h3>
+          <p class="price">$780</p>
+          <p>Paquete disponible para recarga directa.</p>
+          <a class="btn primary buy-btn" href="#" data-package="6900 Diamantes" data-price="$780">Comprar</a>
+        </article>
+
+        <article class="package">
+          <span class="tag">Premium</span>
+          <h3>11500 Diamantes</h3>
+          <p class="price">$1499</p>
+          <p>Paquete grande para recargar al maximo.</p>
+          <a class="btn primary buy-btn" href="#" data-package="11500 Diamantes" data-price="$1499">Comprar</a>
+        </article>
+      </div>
+
+      <div class="trust" aria-label="Beneficios">
+        <div>
+          <strong>Contacto directo</strong>
+          <span>Cada paquete abre WhatsApp con el pedido escrito.</span>
+        </div>
+        <div>
+          <strong>Atencion rapida</strong>
+          <span>El comprador solo confirma datos y metodo de pago.</span>
+        </div>
+        <div>
+          <strong>Catalogo claro</strong>
+          <span>Los paquetes disponibles se ven desde el primer vistazo.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>DimaRush - Recargas de diamantes</span>
+    <span id="footer-phone">WhatsApp: +52 466 120 1126</span>
+  </footer>
+
+  <script>
+    const companyPhoneInternational = "524661201126";
+    const companyPhoneDisplay = "+52 466-120-1126";
+    const companyName = "DimaRush";
+
+    const whatsappBase = `https://wa.me/${companyPhoneInternational}`;
+    const defaultMessage = `Hola ${companyName}, quiero informacion sobre paquetes de diamantes.`;
+
+    function whatsappLink(message) {
+      return `${whatsappBase}?text=${encodeURIComponent(message)}`;
+    }
+
+    document.getElementById("top-whatsapp").href = whatsappLink(defaultMessage);
+    document.getElementById("call-company").href = `tel:+${companyPhoneInternational}`;
+    document.getElementById("footer-phone").textContent = `WhatsApp: ${companyPhoneDisplay}`;
+
+    document.querySelectorAll(".buy-btn").forEach((button) => {
+      const packageName = button.dataset.package;
+      const price = button.dataset.price;
+      const message = `Hola ${companyName}, quiero comprar el paquete de ${packageName} por ${price}.`;
+      button.href = whatsappLink(message);
+      button.setAttribute("aria-label", `Comprar ${packageName} por ${price} via WhatsApp`);
+    });
+  </script>
+</body>
+</html>
